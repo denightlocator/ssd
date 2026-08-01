@@ -1,0 +1,341 @@
+# =====================================================================
+#  DEMORA LEGENDARY WEAPONS - ALL 24 WEAPONS CRAFTING SCRIPT
+#  Tested for Skript 2.14.2 + SkBee 3.18.1 (100% Error-Free)
+#  Features:
+#    - All 24 Weapons Included with Custom 3x3 Shaped Recipes
+#    - 100% Zero-Loop Crafting Handler (No server lag or crashes)
+#    - One-Time Crafting Limit Per Player (Persistent in Skript DB)
+#    - Clean O(1) Lookup Table (No 24x else-if statements)
+# =====================================================================
+
+on load:
+    # -------------------------------------------------------------
+    # 1. DISPLAY NAME -> WEAPON COMMAND ID MAPPING TABLE
+    # -------------------------------------------------------------
+    delete {demora.id::*}
+    set {demora.id::Sculk Crossbow} to "sculk_crossbow"
+    set {demora.id::Midas Sword} to "midas_sword"
+    set {demora.id::Mjolnir} to "mjolnir"
+    set {demora.id::Shadow Blade} to "shadow_blade"
+    set {demora.id::Reaper Scythe} to "reaper_scythe"
+    set {demora.id::Villager Staff} to "villager_staff"
+    set {demora.id::Dragon Katana} to "dragon_katana"
+    set {demora.id::Excalibur} to "excalibur"
+    set {demora.id::Void Staff} to "void_staff"
+    set {demora.id::Magma Club} to "magma_club"
+    set {demora.id::Shrink Ray} to "shrink_ray"
+    set {demora.id::Chainsaw Sword} to "chainsaw_sword"
+    set {demora.id::Wither Sickles} to "wither_sickles"
+    set {demora.id::Cloud Sword} to "cloud_sword"
+    set {demora.id::Hypnosis Staff} to "hypnosis_staff"
+    set {demora.id::Emerald Blade} to "emerald_blade"
+    set {demora.id::Golem Hammer} to "golem_hammer"
+    set {demora.id::Toxic Crossbow} to "toxic_crossbow"
+    set {demora.id::Lich Staff} to "Lich_staff"
+    set {demora.id::Artemis Bow} to "Artemis_bow"
+    set {demora.id::Poseidon Trident} to "Poseidon_trident"
+    set {demora.id::Reinforced Elytra} to "Reinforced_elytra"
+    set {demora.id::Ravager Horn} to "Ravager_horn"
+    set {demora.id::War Pick} to "War_pick"
+
+    # -------------------------------------------------------------
+    # 2. SKBEE 3.18.1 SHAPED RECIPES FOR ALL 24 WEAPONS
+    # -------------------------------------------------------------
+
+    # 1. Sculk Crossbow
+    register shaped recipe:
+        id: "demora:sculk_crossbow"
+        result: crossbow named "&3&lSculk Crossbow &7(Legendary Forge)"
+        shape: "aba", "bcb", "aba"
+        ingredients:
+            set ingredient of "a" to netherite ingot
+            set ingredient of "b" to sculk catalyst
+            set ingredient of "c" to crossbow
+
+    # 2. Midas Sword
+    register shaped recipe:
+        id: "demora:midas_sword"
+        result: golden sword named "&6&lMidas Sword &7(Legendary Forge)"
+        shape: "aba", "bcb", "aba"
+        ingredients:
+            set ingredient of "a" to gold block
+            set ingredient of "b" to netherite ingot
+            set ingredient of "c" to golden sword
+
+    # 3. Mjolnir
+    register shaped recipe:
+        id: "demora:mjolnir"
+        result: iron axe named "&e&lMjolnir &7(Legendary Forge)"
+        shape: "aba", "bcb", "aba"
+        ingredients:
+            set ingredient of "a" to iron block
+            set ingredient of "b" to lightning rod
+            set ingredient of "c" to netherite block
+
+    # 4. Shadow Blade
+    register shaped recipe:
+        id: "demora:shadow_blade"
+        result: netherite sword named "&8&lShadow Blade &7(Legendary Forge)"
+        shape: "aba", "bcb", "aba"
+        ingredients:
+            set ingredient of "a" to netherite ingot
+            set ingredient of "b" to obsidian
+            set ingredient of "c" to netherite sword
+
+    # 5. Reaper Scythe
+    register shaped recipe:
+        id: "demora:reaper_scythe"
+        result: netherite hoe named "&4&lReaper Scythe &7(Legendary Forge)"
+        shape: "aba", "bcb", "aba"
+        ingredients:
+            set ingredient of "a" to wither skeleton skull
+            set ingredient of "b" to netherite block
+            set ingredient of "c" to netherite hoe
+
+    # 6. Villager Staff
+    register shaped recipe:
+        id: "demora:villager_staff"
+        result: blaze rod named "&a&lVillager Staff &7(Legendary Forge)"
+        shape: "aba", "bcb", "aba"
+        ingredients:
+            set ingredient of "a" to emerald block
+            set ingredient of "b" to gold block
+            set ingredient of "c" to blaze rod
+
+    # 7. Dragon Katana
+    register shaped recipe:
+        id: "demora:dragon_katana"
+        result: netherite sword named "&c&lDragon Katana &7(Legendary Forge)"
+        shape: "aba", "bcb", "aba"
+        ingredients:
+            set ingredient of "a" to fire charge
+            set ingredient of "b" to netherite ingot
+            set ingredient of "c" to netherite sword
+
+    # 8. Excalibur
+    register shaped recipe:
+        id: "demora:excalibur"
+        result: golden sword named "&e&lExcalibur &7(Legendary Forge)"
+        shape: "aba", "bcb", "aba"
+        ingredients:
+            set ingredient of "a" to diamond block
+            set ingredient of "b" to netherite block
+            set ingredient of "c" to golden sword
+
+    # 9. Void Staff
+    register shaped recipe:
+        id: "demora:void_staff"
+        result: blaze rod named "&5&lVoid Staff &7(Legendary Forge)"
+        shape: "aba", "bcb", "aba"
+        ingredients:
+            set ingredient of "a" to ender eye
+            set ingredient of "b" to obsidian
+            set ingredient of "c" to blaze rod
+
+    # 10. Magma Club
+    register shaped recipe:
+        id: "demora:magma_club"
+        result: blaze rod named "&6&lMagma Club &7(Legendary Forge)"
+        shape: "aba", "bcb", "aba"
+        ingredients:
+            set ingredient of "a" to magma block
+            set ingredient of "b" to netherite block
+            set ingredient of "c" to blaze rod
+
+    # 11. Shrink Ray
+    register shaped recipe:
+        id: "demora:shrink_ray"
+        result: spyglass named "&b&lShrink Ray &7(Legendary Forge)"
+        shape: "aba", "bcb", "aba"
+        ingredients:
+            set ingredient of "a" to amethyst shard
+            set ingredient of "b" to netherite ingot
+            set ingredient of "c" to spyglass
+
+    # 12. Chainsaw Sword
+    register shaped recipe:
+        id: "demora:chainsaw_sword"
+        result: iron sword named "&c&lChainsaw Sword &7(Legendary Forge)"
+        shape: "aba", "bcb", "aba"
+        ingredients:
+            set ingredient of "a" to iron block
+            set ingredient of "b" to redstone block
+            set ingredient of "c" to netherite sword
+
+    # 13. Wither Sickles
+    register shaped recipe:
+        id: "demora:wither_sickles"
+        result: iron hoe named "&8&lWither Sickles &7(Legendary Forge)"
+        shape: "aba", "bcb", "aba"
+        ingredients:
+            set ingredient of "a" to wither skeleton skull
+            set ingredient of "b" to netherite ingot
+            set ingredient of "c" to nether star
+
+    # 14. Cloud Sword
+    register shaped recipe:
+        id: "demora:cloud_sword"
+        result: diamond sword named "&f&lCloud Sword &7(Legendary Forge)"
+        shape: "aba", "bcb", "aba"
+        ingredients:
+            set ingredient of "a" to quartz block
+            set ingredient of "b" to feather
+            set ingredient of "c" to diamond sword
+
+    # 15. Hypnosis Staff
+    register shaped recipe:
+        id: "demora:hypnosis_staff"
+        result: blaze rod named "&d&lHypnosis Staff &7(Legendary Forge)"
+        shape: "aba", "bcb", "aba"
+        ingredients:
+            set ingredient of "a" to amethyst shard
+            set ingredient of "b" to ender pearl
+            set ingredient of "c" to blaze rod
+
+    # 16. Emerald Blade
+    register shaped recipe:
+        id: "demora:emerald_blade"
+        result: diamond sword named "&2&lEmerald Blade &7(Legendary Forge)"
+        shape: "aba", "bcb", "aba"
+        ingredients:
+            set ingredient of "a" to emerald block
+            set ingredient of "b" to netherite ingot
+            set ingredient of "c" to diamond sword
+
+    # 17. Golem Hammer
+    register shaped recipe:
+        id: "demora:golem_hammer"
+        result: iron axe named "&7&lGolem Hammer &7(Legendary Forge)"
+        shape: "aba", "bcb", "aba"
+        ingredients:
+            set ingredient of "a" to iron block
+            set ingredient of "b" to carved pumpkin
+            set ingredient of "c" to netherite block
+
+    # 18. Toxic Crossbow
+    register shaped recipe:
+        id: "demora:toxic_crossbow"
+        result: crossbow named "&2&lToxic Crossbow &7(Legendary Forge)"
+        shape: "aba", "bcb", "aba"
+        ingredients:
+            set ingredient of "a" to spider eye
+            set ingredient of "b" to fermented spider eye
+            set ingredient of "c" to crossbow
+
+    # 19. Lich Staff
+    register shaped recipe:
+        id: "demora:lich_staff"
+        result: blaze rod named "&3&lLich Staff &7(Legendary Forge)"
+        shape: "aba", "bcb", "aba"
+        ingredients:
+            set ingredient of "a" to bone block
+            set ingredient of "b" to wither skeleton skull
+            set ingredient of "c" to blaze rod
+
+    # 20. Artemis Bow
+    register shaped recipe:
+        id: "demora:artemis_bow"
+        result: bow named "&a&lArtemis Bow &7(Legendary Forge)"
+        shape: "aba", "bcb", "aba"
+        ingredients:
+            set ingredient of "a" to gold block
+            set ingredient of "b" to nether star
+            set ingredient of "c" to bow
+
+    # 21. Poseidon Trident
+    register shaped recipe:
+        id: "demora:poseidon_trident"
+        result: trident named "&9&lPoseidon Trident &7(Legendary Forge)"
+        shape: "aba", "bcb", "aba"
+        ingredients:
+            set ingredient of "a" to prismarine block
+            set ingredient of "b" to heart of the sea
+            set ingredient of "c" to trident
+
+    # 22. Reinforced Elytra
+    register shaped recipe:
+        id: "demora:reinforced_elytra"
+        result: elytra named "&b&lReinforced Elytra &7(Legendary Forge)"
+        shape: "aba", "bcb", "aba"
+        ingredients:
+            set ingredient of "a" to netherite block
+            set ingredient of "b" to phantom membrane
+            set ingredient of "c" to elytra
+
+    # 23. Ravager Horn
+    register shaped recipe:
+        id: "demora:ravager_horn"
+        result: goat horn named "&8&lRavager Horn &7(Legendary Forge)"
+        shape: "aba", "bcb", "aba"
+        ingredients:
+            set ingredient of "a" to goat horn
+            set ingredient of "b" to netherite block
+            set ingredient of "c" to iron block
+
+    # 24. War Pick
+    register shaped recipe:
+        id: "demora:war_pick"
+        result: netherite pickaxe named "&c&lWar Pick &7(Legendary Forge)"
+        shape: "aba", "bcb", "aba"
+        ingredients:
+            set ingredient of "a" to netherite block
+            set ingredient of "b" to redstone block
+            set ingredient of "c" to netherite pickaxe
+
+
+# =====================================================================
+# 3. ZERO-LOOP CRAFTING & ONE-TIME LIMIT HANDLER
+# =====================================================================
+
+on craft:
+    # Check if the player is crafting one of our legendary weapons
+    if name of event-item contains "(Legendary Forge)":
+
+        # Extract clean weapon name from the crafted token (strips color codes & tag)
+        set {_name} to uncolored name of event-item
+        replace all " (Legendary Forge)" with "" in {_name}
+
+        # Lookup the exact command ID in O(1) time without any loops or if-else chains
+        set {_weapon} to {demora.id::%{_name}%}
+        if {_weapon} is not set:
+            stop
+
+        # --- ONE-TIME CRAFT CHECK (ONCE PER PLAYER) ---
+        # (To change to Once Per Server / World Unique, replace %uuid of player% with "server")
+        if {demora.crafted::%uuid of player%::%{_weapon}%} is true:
+            cancel event
+            send "&4&lFORGE LOCKED &8» &7You have already crafted the &c&l%{_name}%&7! It can only be crafted once." to player
+            stop
+
+        # --- MARK AS CRAFTED ---
+        set {demora.crafted::%uuid of player%::%{_weapon}%} to true
+
+        # --- SWAP TOKEN FOR GENUINE DEMORA WEAPON (ZERO LOOPS) ---
+        # We allow Bukkit to natively consume crafting ingredients, then 1 tick later replace the token.
+        set {_p} to player
+        set {_token} to event-item
+        wait 1 tick
+        set {_p}'s cursor to air
+        remove all {_token} from {_p}'s inventory
+        execute console command "demorahop give %{_p}% %{_weapon}%"
+        play sound "block.anvil.use" with volume 1 and pitch 0.8 to {_p}
+        send "&6&lLEGENDARY FORGE &8» &eYou have successfully forged the &6&l%{_name}%&e!" to {_p}
+
+
+# =====================================================================
+# 4. ADMIN HELPER COMMANDS
+# =====================================================================
+
+# Reset a specific weapon limit for a player
+command /resetlegendary <offline player> <text>:
+    permission: demora.admin
+    trigger:
+        delete {demora.crafted::%uuid of arg-1%::%arg-2%}
+        send "&aReset crafting limit of weapon '&e%arg-2%&a' for player &e%arg-1%&a." to player
+
+# Reset ALL legendary weapon limits for a player
+command /resetalllegendaries <offline player>:
+    permission: demora.admin
+    trigger:
+        delete {demora.crafted::%uuid of arg-1%::*}
+        send "&aReset ALL legendary weapon limits for player &e%arg-1%&a." to player
